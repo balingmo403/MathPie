@@ -23,6 +23,18 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
+        testInstrumentationRunner = "com.mathhelp.app.ocr.FormulaSmokeInstrumentation"
+
+        val geometryProperties = Properties().apply {
+            val file = rootProject.file("geometry.properties")
+            if (file.exists()) file.inputStream().use(::load)
+        }
+        fun quoted(value: String): String = "\"" + value
+            .replace("\\", "\\\\").replace("\"", "\\\"")
+            .replace("\n", "\\n").replace("\r", "\\r") + "\""
+        buildConfigField("String", "GEOMETRY_BASE_URL", quoted(geometryProperties.getProperty("baseUrl", "")))
+        buildConfigField("String", "GEOMETRY_MODEL", quoted(geometryProperties.getProperty("model", "")))
+        buildConfigField("String", "GEOMETRY_API_KEY", quoted(geometryProperties.getProperty("apiKey", "")))
 
         buildConfigField(
             "String",
@@ -44,6 +56,10 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+    }
+
+    androidResources {
+        noCompress += "onnx"
     }
 
     packaging {

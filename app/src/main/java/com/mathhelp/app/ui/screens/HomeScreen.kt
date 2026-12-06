@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CameraAlt
 import androidx.compose.material.icons.outlined.CloudDone
+import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.WifiOff
 import androidx.compose.material3.Button
@@ -35,6 +36,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun HomeScreen(
     onScanClick: () -> Unit,
+    onUploadClick: () -> Unit,
     onSettingsClick: () -> Unit
 ) {
     Column(
@@ -88,7 +90,7 @@ fun HomeScreen(
                         color = Color(0xFF102A43)
                     )
                     Text(
-                        text = "照片与 OCR 默认只保存在本机",
+                        text = "文字与公式本地识别；几何图片仅在确认后发送",
                         style = MaterialTheme.typography.bodySmall,
                         color = Color(0xFF486581)
                     )
@@ -109,6 +111,18 @@ fun HomeScreen(
             Icon(Icons.Outlined.CameraAlt, contentDescription = null)
             Spacer(modifier = Modifier.width(10.dp))
             Text("拍照扫描试卷", fontWeight = FontWeight.SemiBold)
+        }
+
+        OutlinedButton(
+            onClick = onUploadClick,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp),
+            shape = RoundedCornerShape(8.dp)
+        ) {
+            Icon(Icons.Outlined.PhotoLibrary, contentDescription = null)
+            Spacer(modifier = Modifier.width(10.dp))
+            Text("从本地选择图片")
         }
 
         OutlinedButton(
@@ -156,7 +170,7 @@ fun HomeScreen(
             )
             Spacer(modifier = Modifier.width(6.dp))
             Text(
-                text = "联网仅用于调用解题模型",
+                text = "几何视觉服务与解题模型可独立配置",
                 style = MaterialTheme.typography.labelMedium,
                 color = Color(0xFF627D98)
             )

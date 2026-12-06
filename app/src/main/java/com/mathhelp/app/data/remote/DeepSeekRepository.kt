@@ -8,6 +8,8 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
+import kotlinx.coroutines.CancellationException
+import java.util.concurrent.TimeUnit
 
 class DeepSeekRepository(context: Context) {
     private val settings = AppSettings(context)
@@ -18,6 +20,8 @@ class DeepSeekRepository(context: Context) {
         }
         val client = OkHttpClient.Builder()
             .addInterceptor(logger)
+            .readTimeout(120, TimeUnit.SECONDS)
+            .callTimeout(150, TimeUnit.SECONDS)
             .build()
 
         val moshi = Moshi.Builder()
@@ -63,7 +67,7 @@ class DeepSeekRepository(context: Context) {
         )
         response.choices.firstOrNull()?.message?.content
             ?: error("模型没有返回解题内容")
-    }
+    }.onFailure { if (it is CancellationException) throw it }
 }
 
 private fun String.ensureTrailingSlash(): String =

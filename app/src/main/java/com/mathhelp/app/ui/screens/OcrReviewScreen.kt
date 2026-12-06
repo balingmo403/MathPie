@@ -26,6 +26,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,13 +34,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.unit.dp
+import com.mathhelp.app.ocr.OcrMode
 
 @Composable
 fun OcrReviewScreen(
     photoUri: Uri?,
     onBack: () -> Unit,
     onRetake: () -> Unit,
-    onStartOcr: () -> Unit
+    onStartOcr: () -> Unit,
+    mode: OcrMode = OcrMode.TEXT,
+    onModeChange: (OcrMode) -> Unit = {},
+    errorMessage: String? = null
 ) {
     Column(
         modifier = Modifier
@@ -85,11 +90,35 @@ fun OcrReviewScreen(
             }
         }
 
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            FilterChip(
+                selected = mode == OcrMode.TEXT,
+                onClick = { onModeChange(OcrMode.TEXT) },
+                label = { Text("文字试题") }
+            )
+            FilterChip(
+                selected = mode == OcrMode.FORMULA,
+                onClick = { onModeChange(OcrMode.FORMULA) },
+                label = { Text("公式") }
+            )
+            FilterChip(
+                selected = mode == OcrMode.GEOMETRY,
+                onClick = { onModeChange(OcrMode.GEOMETRY) },
+                label = { Text("几何题") }
+            )
+        }
         Text(
-            text = "下一步将使用手机本地 OCR 识别中文与数字。数学公式 LaTeX 模型接口已预留，接入模型后会自动加入公式识别。",
+            text = if (mode == OcrMode.GEOMETRY)
+                "请保留一道题的完整文字与图形。几何题将调用你配置的在线视觉模型，需保持联网；下一步选择学段并核对识别条件。"
+            else if (mode == OcrMode.FORMULA)
+                "请将范围裁剪到一个清晰的印刷公式，将在本地识别为 LaTeX；暂不支持整页公式分割。"
+            else "本地增强图片并识别中文、数字。分数、根号等复杂公式请选择“单个数学公式”。",
             style = MaterialTheme.typography.bodySmall,
             color = Color(0xFF627D98)
         )
+        errorMessage?.let {
+            Text(text = it, color = Color(0xFFB3261E), style = MaterialTheme.typography.bodySmall)
+        }
 
         Row(modifier = Modifier.fillMaxWidth()) {
             OutlinedButton(

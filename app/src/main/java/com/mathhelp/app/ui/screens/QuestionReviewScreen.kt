@@ -54,7 +54,8 @@ fun QuestionReviewScreen(
         }
 
         Text(
-            text = "$source · 置信度 ${(confidence * 100).toInt()}%",
+            text = if (confidence >= 0f) "$source · 参考置信度 ${(confidence * 100).toInt()}%"
+                else "$source · 请核对识别结果",
             style = MaterialTheme.typography.bodySmall,
             color = Color(0xFF627D98)
         )

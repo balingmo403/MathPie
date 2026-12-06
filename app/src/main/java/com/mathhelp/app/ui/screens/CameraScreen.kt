@@ -94,7 +94,10 @@ fun CameraScreen(
                 Text("拍照扫描", color = Color.White)
             }
 
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
                 Text(
                     text = cameraError ?: "将整道题放入取景框，保持纸面平整",
                     color = Color.White

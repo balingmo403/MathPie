@@ -11,34 +11,30 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.mathhelp.app.ocr.OnDeviceMathOcrImpl
+import com.mathhelp.app.ocr.OcrMode
+import kotlinx.coroutines.CancellationException
 
 @Composable
 fun OcrProcessingScreen(
     photoUri: Uri,
+    mode: OcrMode = OcrMode.TEXT,
     onCompleted: (String, Float, String) -> Unit,
     onFailed: (String) -> Unit
 ) {
     val context = LocalContext.current
-    var started by remember { mutableStateOf(false) }
-
-    LaunchedEffect(photoUri) {
-        if (started) return@LaunchedEffect
-        started = true
+    LaunchedEffect(photoUri, mode) {
         runCatching {
-            OnDeviceMathOcrImpl(context.applicationContext).recognize(photoUri)
+            OnDeviceMathOcrImpl(context.applicationContext).recognize(photoUri, mode)
         }.onSuccess { result ->
             onCompleted(result.rawText, result.confidence, result.source)
         }.onFailure { error ->
+            if (error is CancellationException) throw error
             onFailed(error.message ?: "本地 OCR 失败")
         }
     }
@@ -53,12 +49,12 @@ fun OcrProcessingScreen(
     ) {
         CircularProgressIndicator(color = Color(0xFF1769AA))
         Text(
-            text = "正在本地识别题目",
+            text = if (mode == OcrMode.FORMULA) "正在本地识别公式" else "正在本地识别题目",
             modifier = Modifier.padding(top = 18.dp),
             style = MaterialTheme.typography.titleMedium
         )
         Text(
-            text = "照片不会在这一步上传",
+            text = if (mode == OcrMode.FORMULA) "首次加载模型需要一些时间，照片不会上传" else "照片不会在这一步上传",
             modifier = Modifier.padding(top = 8.dp),
             style = MaterialTheme.typography.bodySmall,
             color = Color(0xFF627D98)

@@ -1,0 +1,10 @@
+# Online OpenAI-compatible vision endpoint; independent from DeepSeek.
+# Fill the provider's API base URL, actual vision model ID and API Key.
+# The model must accept image_url in Chat Completions messages.
+# No server deployment is required when using a hosted API.
+# Debug over USB: adb reverse tcp:8000 tcp:8000
+# baseUrl=http://127.0.0.1:8000/v1/
+# Release builds require HTTPS.
+baseUrl=
+model=
+apiKey=

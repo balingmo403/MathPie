@@ -1,0 +1,19 @@
+{
+  "id": "rapid-latex-ocr-2023-12-07",
+  "source": "https://github.com/RapidAI/RapidLaTeXOCR/releases/tag/v0.0.0",
+  "maxWidth": 672,
+  "maxHeight": 192,
+  "stride": 32,
+  "mean": 0.7931,
+  "std": 0.1738,
+  "bosToken": 1,
+  "eosToken": 2,
+  "maxTokens": 512,
+  "timeoutSeconds": 60,
+  "files": {
+    "encoder.onnx": {"bytes": 89008136, "sha256": "01bf5dc25539ca0cd5b1bd29296ea495977a6ba5f629dc4178277809d26e5e7d"},
+    "decoder.onnx": {"bytes": 50952726, "sha256": "bd695497bf1b22279b7626f5916c79226e1e244c84355f8da7edfd2d921d0072"},
+    "image_resizer.onnx": {"bytes": 38967751, "sha256": "e0b075c39700f64d50400f39c8fc186bbb3b5d84d31864008313f376603aca9d"},
+    "tokenizer.json": {"bytes": 24174, "sha256": "1dc27b18d6a518d0d5ff3f4bb7bd98521fe80ad39e5b2a246d4109f1bb9d5019"}
+  }
+}
